@@ -820,11 +820,85 @@
     window.addEventListener('popstate', restoreTabFromAddress);
     window.addEventListener('hashchange', restoreTabFromAddress);
 
+    // Carrega os dados editáveis do Pages CMS e atualiza o conteúdo do portfólio.
+    async function carregarDadosPortfolio() {
+      try {
+        const resposta = await fetch('./data/portfolio.json', { cache: 'no-store' });
+        if (!resposta.ok) throw new Error('Não foi possível carregar portfolio.json');
+        const dados = await resposta.json();
+
+        // Apresentação
+        if (dados.apresentacao) {
+          const apresentacao = dados.apresentacao;
+          const tituloHero = document.querySelector('#tab-inicio > section:first-child .relative.z-10 h1');
+          const descricaoHero = document.querySelector('#tab-inicio > section:first-child .relative.z-10 p:last-of-type');
+          if (tituloHero && apresentacao.area) tituloHero.textContent = apresentacao.area;
+          if (descricaoHero && apresentacao.descricao) descricaoHero.textContent = apresentacao.descricao;
+          const nomeCapa = document.querySelector('#profile-photo-img')?.closest('.magazine-cover')?.querySelector('.text-3xl');
+          if (nomeCapa && apresentacao.nome) nomeCapa.textContent = apresentacao.nome;
+        }
+
+        // Competências em destaque na página inicial
+        if (Array.isArray(dados.competencias)) {
+          const cardsInicio = document.querySelectorAll('#tab-inicio > section:nth-of-type(2) .grid > div');
+          dados.competencias.forEach((item, indice) => {
+            const card = cardsInicio[indice];
+            if (!card) return;
+            const titulo = card.querySelector('h3');
+            const descricao = card.querySelector('p');
+            if (titulo) titulo.textContent = item.nome || '';
+            if (descricao) descricao.textContent = item.descricao || '';
+          });
+
+          // Primeiros cartões da página de competências (SOC e SIEM).
+          const cardsDetalhe = document.querySelectorAll('#tab-competencias .grid > div');
+          dados.competencias.slice(0, 2).forEach((item, indice) => {
+            const card = cardsDetalhe[indice];
+            if (!card) return;
+            const descricao = card.querySelector('p');
+            if (descricao) descricao.textContent = `${item.status || ''}: ${item.descricao || ''}`.trim();
+          });
+        }
+
+        // Projeto em destaque e cartão de projetos.
+        if (Array.isArray(dados.projetos) && dados.projetos.length) {
+          const projeto = dados.projetos[0];
+          const cardInicio = document.querySelector('#tab-inicio .lg\\:col-span-5 .space-y-4 > div');
+          const cardProjetos = document.querySelector('#tab-projetos .grid > div');
+          [cardInicio, cardProjetos].forEach(card => {
+            if (!card) return;
+            const titulo = card.querySelector('h3');
+            const descricao = card.querySelector('p');
+            const status = card.querySelector('span');
+            if (titulo) titulo.textContent = projeto.nome || '';
+            if (descricao) descricao.textContent = projeto.descricao || '';
+            if (status && projeto.status) status.textContent = projeto.status;
+          });
+        }
+
+        // Roadmap: linha do tempo da página inicial e lista da aba Roadmap.
+        if (Array.isArray(dados.roadmap)) {
+          const itensInicio = document.querySelectorAll('#tab-inicio .relative.pl-6.space-y-5 > div');
+          const itensRoadmap = document.querySelectorAll('#tab-roadmap .mt-6.space-y-3 > div');
+          dados.roadmap.forEach((item, indice) => {
+            [itensInicio[indice], itensRoadmap[indice]].forEach(elemento => {
+              if (!elemento) return;
+              const titulo = elemento.querySelector('h3, span:first-child');
+              const status = elemento.querySelector('p, span:last-child');
+              if (titulo) titulo.textContent = item.nome || '';
+              if (status) status.textContent = item.status || '';
+            });
+          });
+        }
+      } catch (erro) {
+        console.error('Erro ao carregar os dados editáveis do portfólio:', erro);
+      }
+    }
+
+    carregarDadosPortfolio();
+
     // Abre diretamente a aba indicada no endereço, se houver.
     switchTab(window.location.hash.slice(1) || 'inicio', false);
   </script>
 </body>
 </html>
-
-
-
