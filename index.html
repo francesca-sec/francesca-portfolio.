@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<!--
+CONFIGURAÇÃO ANTES DE PUBLICAR:
+1) Substitua https://github.com/francesca-sec pelo link do seu perfil GitHub.
+2) Substitua https://www.linkedin.com/in/francesca-d%C3%B6rr-da-motta-717a6142a/ pelo link do seu perfil LinkedIn.
+3) O currículo já está incluído em assets/curriculo-francesca.pdf.
+4) Envie index.html e a pasta assets para a raiz do repositório GitHub. Não há painel de edição para visitantes.
+-->
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francesca — Portfólio Técnico | Segurança da Informação</title>
+  
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            wine: {
+              950: '#16000C',
+              900: '#2A061B',
+              800: '#4A0B2D',
+              700: '#5E0D35',
+              600: '#73103F',
+              500: '#8F1854',
+              400: '#B52A78',
+              300: '#D14B9B',
+              200: '#E68BC0',
+              100: '#F5D2E8',
+            },
+            cyber: {
+              bg: '#000000',
+              sidebar: '#000000',
+              card: '#000000',
+              cardHover: '#100008',
+              border: '#2A0B1D',
+              wine: '#73103F',
+              wineLight: '#8F1854',
+              wineGlow: 'rgba(115, 16, 63, 0.42)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #000000;
+      color: #f4f4f6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4A0B2D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #73103F;
+    }
+
+    /* Efeito de brilho vinho */
+    .wine-glow {
+      box-shadow: 0 0 25px rgba(115, 16, 63, 0.34);
+    }
+    .wine-btn-glow {
+      box-shadow: 0 4px 20px rgba(115, 16, 63, 0.48);
+    }
+    .wine-btn-glow:hover {
+      box-shadow: 0 6px 25px rgba(143, 24, 84, 0.68);
+    }
+
+    /* Fundo decorativo vinho da Hero Section */
+    .hero-bg-grid {
+      background-image: 
+        radial-gradient(circle at 80% 30%, rgba(115, 16, 63, 0.42) 0%, rgba(0, 0, 0, 0) 55%),
+        linear-gradient(to right, #000000 35%, rgba(0, 0, 0, 0.4) 100%);
+    }
+
+    /* Transição suave entre abas */
+    .tab-content {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* Redesign responsivo: editorial, limpo e com navegação mobile real */
+    :root { color-scheme: dark; }
+    html { background: #000; }
+    body { background: #000 !important; }
+    #sidebar { width: 286px; flex: 0 0 286px; background: #050204 !important; border-color: #321020 !important; }
+    #sidebar .p-4 { padding: 18px !important; }
+    .magazine-cover { min-height: 0; height: auto; aspect-ratio: 3 / 4; max-height: 420px; box-shadow: 0 18px 55px rgba(115,16,63,.22); }
+    .magazine-photo { object-position: center 28%; }
+    main { max-width: 1500px !important; padding: clamp(18px, 3vw, 42px) !important; }
+    .tab-content > section, .tab-content > div > section { scroll-margin-top: 90px; }
+    .tab-content section, .tab-content > div > div { border-color: #321020 !important; }
+    .tab-content [class*="rounded-xl"], .tab-content [class*="rounded-2xl"] { transition: border-color .2s ease, background-color .2s ease, transform .2s ease; }
+    .tab-content [class*="hover:border-wine"]:hover { border-color: #73103F !important; }
+    .sidebar-backdrop { display: none; }
+
+    @media (max-width: 900px) {
+      body { display: block !important; min-height: 100vh; }
+      header.lg\:hidden { display: flex !important; position: sticky; top: 0; z-index: 70; min-height: 64px; padding: 12px 16px !important; background: rgba(5,2,4,.96) !important; backdrop-filter: blur(16px); }
+      #sidebar { position: fixed !important; inset: 0 auto 0 0 !important; z-index: 90 !important; width: min(84vw, 320px) !important; height: 100dvh !important; max-height: 100dvh; overflow-y: auto !important; transform: translateX(-105%) !important; transition: transform .28s ease !important; box-shadow: 24px 0 70px rgba(0,0,0,.65); }
+      #sidebar.is-open { transform: translateX(0) !important; }
+      .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 80; border: 0; padding: 0; background: rgba(0,0,0,.72); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
+      .sidebar-backdrop.is-visible { opacity: 1; visibility: visible; }
+      body.menu-open { overflow: hidden; }
+      main { display: block !important; width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; padding: 18px 14px 40px !important; }
+      #tab-inicio { gap: 18px !important; }
+      #tab-inicio > section:first-child { min-height: 360px; display: flex; align-items: center; padding: 26px 20px !important; }
+      #tab-inicio > section:first-child h1 { font-size: clamp(29px, 8vw, 42px) !important; line-height: 1.08 !important; }
+      #tab-inicio > section:nth-child(2) { padding: 18px !important; }
+      #tab-inicio .grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+      #tab-inicio section.grid { display: grid !important; grid-template-columns: minmax(0,1fr) !important; }
+      #tab-inicio section.grid > div { grid-column: auto !important; }
+      .tab-content > div > div, .tab-content > div { padding: 20px !important; }
+      .magazine-cover { max-height: none; min-height: 0; aspect-ratio: 3 / 4; }
+      #sidebar .p-4 { padding: 18px !important; }
+      #sidebar nav { margin-top: 18px; }
+    }
+    @media (max-width: 420px) {
+      main { padding: 14px 11px 32px !important; }
+      #tab-inicio .grid { grid-template-columns: minmax(0,1fr) !important; }
+      #tab-inicio > section:first-child { min-height: 390px; }
+      #tab-inicio > section:first-child .flex.flex-wrap { gap: 10px !important; }
+      #tab-inicio > section:first-child button { width: 100%; justify-content: center; }
+    }
+    @media (min-width: 901px) {
+      #sidebar { position: sticky !important; top: 0; height: 100vh; }
+      .magazine-cover { width: 100%; }
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-wine-600 selection:text-white">
+
+  <!-- Barra Superior Mobile -->
+  <header class="lg:hidden flex items-center justify-between px-5 py-4 bg-cyber-sidebar border-b border-cyber-border sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-wine-950/60 border border-wine-500/40 flex items-center justify-center text-wine-400">
+        <i data-lucide="shield" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <h1 class="font-bold text-white leading-none">Francesca</h1>
+        <span class="text-xs text-zinc-400">Security Portfolio</span>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="p-2 rounded-lg border border-cyber-border text-zinc-300 hover:text-white">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </header>
+
+  <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Fechar menu"></button>
+
+  <!-- SIDEBAR FIXA -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-cyber-sidebar border-r border-cyber-border flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 overflow-hidden">
+    
+    <!-- Capa editorial de perfil -->
+    <div class="p-4">
+      <div class="mb-7">
+        <label for="profile-photo-input" class="group relative block w-full aspect-[3/4] min-h-[320px] max-h-[430px] overflow-hidden rounded-2xl border border-wine-600/70 bg-[#16000C] cursor-pointer wine-glow magazine-cover">
+          <img id="profile-photo-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85" alt="Foto de Francesca" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] magazine-photo" />
+          <span id="profile-photo-fallback" class="hidden absolute inset-0 items-center justify-center text-5xl font-bold text-wine-200">F</span>
+          <span class="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent"></span>
+          <span class="absolute top-3 left-3 text-[9px] tracking-[0.28em] font-semibold text-white/90 border border-white/40 px-2 py-1 bg-black/35">PORTFÓLIO</span>
+          <span class="absolute bottom-4 left-4 right-4 text-left">
+            <span class="block text-[10px] tracking-[0.25em] uppercase text-wine-200">Segurança da Informação</span>
+            <span class="block text-3xl font-extrabold tracking-tight text-white mt-1">Francesca</span>
+            <span class="block text-[10px] text-zinc-200 mt-1">SOC · Blue Team · Estudos em SIEM</span>
+          </span>
+          <span class="absolute bottom-3 right-3 w-8 h-8 rounded-lg bg-black/75 border border-wine-500/70 text-wine-200 flex items-center justify-center opacity-90 group-hover:bg-wine-800">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+          </span>
+        </label>
+        <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+        <p class="text-[10px] text-zinc-500 text-center mt-2">Toque na capa para trocar a fotografia</p>
+      </div>
+
+      <!-- Navegação Principal -->
+      <nav class="space-y-1.5" id="main-nav">
+        <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium bg-wine-600/20 text-white border border-wine-500/30 transition-all">
+          <i data-lucide="home" class="w-4 h-4 text-wine-400"></i>
+          <span>Início</span>
+        </button>
+
+        <button onclick="switchTab('competencias')" data-tab="competencias" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+          <i data-lucide="layers" class="w-4 h-4 text-wine-400"></i>
+          <span>Competências</span>
+        </button>
+
+        <button onclick="switchTab('laboratorios')" data-tab="laboratorios" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+          <i data-lucide="flask-conical" class="w-4 h-4 text-wine-400"></i>
+          <span>Laboratórios</span>
+        </button>
+
+        <button onclick="switchTab('projetos')" data-tab="projetos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+          <i data-lucide="code-2" class="w-4 h-4 text-wine-400"></i>
+          <span>Projetos</span>
+        </button>
+
+        <button onclick="switchTab('estudos')" data-tab="estudos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+          <i data-lucide="file-search" class="w-4 h-4 text-wine-400"></i>
+          <span>Estudos e Análises</span>
+        </button>
+
+        <button onclick="switchTab('roadmap')" data-tab="roadmap" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+          <i data-lucide="target" class="w-4 h-4 text-wine-400"></i>
+          <span>Roadmap</span>
+        </button>
+
+        <button onclick="switchTab('recrutadores')" data-tab="recrutadores" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+          <i data-lucide="briefcase" class="w-4 h-4 text-wine-400"></i>
+          <span>Para Recrutadores</span>
+        </button>
+      </nav>
+
+      <!-- Links Externos -->
+      <div class="mt-8 pt-6 border-t border-cyber-border/70 space-y-2">
+        <!-- EDITE AQUI: substitua pelo link do seu perfil GitHub -->
+<a href="https://github.com/francesca-sec" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
+          <i data-lucide="github" class="w-4 h-4 text-zinc-300"></i>
+          <span>GitHub</span>
+        </a>
+        <!-- EDITE AQUI: substitua pelo link do seu perfil LinkedIn -->
+<a href="https://www.linkedin.com/in/francesca-d%C3%B6rr-da-motta-717a6142a/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
+          <i data-lucide="linkedin" class="w-4 h-4 text-zinc-300"></i>
+          <span>LinkedIn</span>
+        </a>
+        <!-- EDITE AQUI: coloque o PDF na pasta assets com este nome -->
+<a href="assets/curriculo-francesca.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
+          <i data-lucide="file-text" class="w-4 h-4 text-zinc-300"></i>
+          <span>Currículo (PDF)</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Arte Decorativa Inferior da Sidebar -->
+    <div class="relative h-32 w-full pointer-events-none overflow-hidden opacity-60">
+      <div class="absolute -bottom-10 -left-10 w-52 h-52 bg-wine-700/30 rounded-full blur-2xl"></div>
+      <svg class="absolute bottom-0 left-0 w-full h-full text-wine-500/20" viewBox="0 0 200 120" fill="none">
+        <circle cx="70" cy="95" r="55" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <circle cx="70" cy="95" r="38" stroke="currentColor" stroke-width="0.8"/>
+        <path d="M15 120 C 30 60, 110 60, 125 120" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 min-w-0 p-5 md:p-8 lg:p-10 max-w-[1400px] mx-auto w-full">
+
+    <!-- ==================== ABA: INÍCIO (DASHBOARD PRINCIPAL) ==================== -->
+    <div id="tab-inicio" class="tab-content space-y-6">
+      
+      <!-- HERO SECTION -->
+      <section class="relative rounded-2xl overflow-hidden border border-cyber-border/80 bg-[#000000] p-6 md:p-10">
+        <!-- Imagem / Ilustração de Fundo à Direita (Setup SOC / Mapa Mundi Cyber) -->
+        <div class="absolute inset-0 pointer-events-none">
+          <img 
+            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80" 
+            alt="Centro de Operações de Segurança" 
+            class="w-full h-full object-cover object-right opacity-30 mix-blend-luminosity"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#000000] via-[#000000]/90 to-wine-950/30"></div>
+        </div>
+
+        <div class="relative z-10 max-w-2xl">
+          <span class="text-xs font-bold tracking-widest uppercase text-wine-400">
+            PORTFÓLIO TÉCNICO
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight mt-2 leading-tight">
+            Segurança da Informação
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-300 font-medium mt-2">
+            Estudos <span class="text-wine-400 mx-1">•</span> Laboratórios <span class="text-wine-400 mx-1">•</span> Análises <span class="text-wine-400 mx-1">•</span> Projetos
+          </p>
+          <p class="text-sm text-zinc-400 leading-relaxed mt-4 max-w-xl">
+            Evidências práticas da minha evolução em Segurança da Informação, com foco principal em SOC, análise de eventos, fundamentos de SIEM e segurança de aplicações.
+          </p>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-wrap items-center gap-3.5 mt-7">
+            <button onclick="switchTab('projetos')" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-gradient-to-r from-wine-600 to-wine-500 hover:from-wine-500 hover:to-wine-400 text-white text-sm font-semibold wine-btn-glow transition-all cursor-pointer">
+              <i data-lucide="terminal" class="w-4 h-4"></i>
+              <span>Explorar Projetos</span>
+            </button>
+            <button onclick="switchTab('competencias')" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-[#000000]/90 hover:bg-[#000000] text-zinc-200 border border-cyber-border hover:border-wine-500/50 text-sm font-medium transition-all cursor-pointer">
+              <i data-lucide="book-open" class="w-4 h-4 text-zinc-300"></i>
+              <span>Ver Competências</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPETÊNCIAS EM DESTAQUE -->
+      <section class="rounded-2xl bg-cyber-card border border-cyber-border p-5 md:p-6">
+        <div class="flex items-center gap-2.5 mb-5">
+          <i data-lucide="layers" class="w-5 h-5 text-wine-400"></i>
+          <h2 class="text-lg font-bold text-white">Competências em Destaque</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+          <!-- Card 1: SOC -->
+          <div onclick="switchTab('competencias')" class="group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/50 p-4 text-center flex flex-col items-center justify-center transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-lg bg-wine-500/10 flex items-center justify-center text-wine-400 group-hover:scale-110 transition-transform mb-3">
+              <i data-lucide="monitor" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">SOC</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-snug">Foco de aprendizagem e prática com logs</p>
+          </div>
+
+          <!-- Card 2: Estudos de SIEM -->
+          <div onclick="switchTab('competencias')" class="group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/50 p-4 text-center flex flex-col items-center justify-center transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-lg bg-wine-500/10 flex items-center justify-center text-wine-400 group-hover:scale-110 transition-transform mb-3">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">SIEM</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-snug">Fundamentos em aprendizagem</p>
+          </div>
+
+          <!-- Card 3: Segurança de Aplicações -->
+          <div onclick="switchTab('competencias')" class="group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/50 p-4 text-center flex flex-col items-center justify-center transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-lg bg-wine-500/10 flex items-center justify-center text-wine-400 group-hover:scale-110 transition-transform mb-3">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white leading-tight">Segurança de Aplicações</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-snug">Autenticação e segurança de aplicações web</p>
+          </div>
+
+          <!-- Card 4: Linux e Windows -->
+          <div onclick="switchTab('competencias')" class="group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/50 p-4 text-center flex flex-col items-center justify-center transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-lg bg-wine-500/10 flex items-center justify-center text-wine-400 group-hover:scale-110 transition-transform mb-3">
+              <i data-lucide="server" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Linux e Windows</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-snug">Fundamentos de sistemas operacionais</p>
+          </div>
+
+          <!-- Card 5: Redes -->
+          <div onclick="switchTab('competencias')" class="group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/50 p-4 text-center flex flex-col items-center justify-center transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-lg bg-wine-500/10 flex items-center justify-center text-wine-400 group-hover:scale-110 transition-transform mb-3">
+              <i data-lucide="share-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Redes</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-snug">Protocolos, portas e serviços</p>
+          </div>
+
+          <!-- Card 6: Desenvolvimento -->
+          <div onclick="switchTab('competencias')" class="group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/50 p-4 text-center flex flex-col items-center justify-center transition-all cursor-pointer">
+            <div class="w-10 h-10 rounded-lg bg-wine-500/10 flex items-center justify-center text-wine-400 group-hover:scale-110 transition-transform mb-3">
+              <i data-lucide="code" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Desenvolvimento</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-snug">Python, Flask, testes e automação</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID DE 3 COLUNAS: PROJETOS | ESTUDOS | ROADMAP -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Coluna 1: Projetos em Destaque (5 colunas) -->
+        <div class="lg:col-span-5 rounded-2xl bg-cyber-card border border-cyber-border p-5 md:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-5">
+              <i data-lucide="code-2" class="w-5 h-5 text-wine-400"></i>
+              <h2 class="text-lg font-bold text-white">Projetos em Destaque</h2>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Projeto 1 -->
+              <div class="rounded-xl bg-[#000000] border border-cyber-border hover:border-wine-500/40 p-4 flex flex-col sm:flex-row gap-4 transition-all">
+                <div class="w-full sm:w-32 h-24 rounded-lg bg-gradient-to-br from-wine-900/50 via-[#2A061B] to-[#000000] border border-wine-500/30 flex items-center justify-center shrink-0 relative overflow-hidden">
+                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(132,57,70,0.35),transparent)]"></div>
+                  <i data-lucide="lock" class="w-8 h-8 text-wine-300 relative z-10"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-white">A0Z Security Lab</h3>
+                    <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      Implementado
+                    </span>
+                  </div>
+                  <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                    Laboratório local em Python e Flask com autenticação no servidor, registro de eventos de login e logout, análise de falhas de autenticação e testes automatizados das regras de detecção.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-4 mt-2.5">
+                    <button onclick="switchTab('laboratorios')" class="inline-flex items-center gap-1 text-xs font-medium text-wine-400 hover:text-wine-300 cursor-pointer">
+                      <span>Ver detalhes</span>
+                      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <a href="https://github.com/francesca-sec/a0z-security-lab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-wine-300 hover:text-white underline">
+                      <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                      <span>Acessar repositório A0Z</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Projeto 2 -->
+              <div class="rounded-xl bg-[#000000] border border-cyber-border hover:border-wine-500/40 p-4 flex flex-col sm:flex-row gap-4 transition-all">
+                <div class="w-full sm:w-32 h-24 rounded-lg bg-gradient-to-br from-[#4A0B2D] via-[#2A061B] to-[#000000] border border-wine-500/30 p-2.5 flex flex-col justify-end shrink-0 relative overflow-hidden">
+                  <!-- Mini gráfico simulado de SIEM -->
+                  <div class="flex items-end gap-1.5 h-12 px-1">
+                    <div class="w-2 bg-wine-500/40 h-5 rounded-t"></div>
+                    <div class="w-2 bg-wine-500/70 h-8 rounded-t"></div>
+                    <div class="w-2 bg-wine-400 h-11 rounded-t"></div>
+                    <div class="w-2 bg-wine-500/60 h-6 rounded-t"></div>
+                    <div class="w-2 bg-wine-400 h-10 rounded-t"></div>
+                    <div class="w-2 bg-wine-500/50 h-4 rounded-t"></div>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-white">Fundamentos de SIEM <span class="text-zinc-400 font-normal text-xs">(em aprendizagem)</span></h3>
+                    <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-wine-500/20 text-wine-300 border border-wine-500/40">
+                      Em aprendizagem
+                    </span>
+                  </div>
+                  <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                    Aprofundamento dos fundamentos de SIEM, incluindo coleta, análise e correlação de eventos. Integração com ferramentas como Wazuh permanece como etapa futura de aprendizagem.
+                  </p>
+                  <button onclick="switchTab('projetos')" class="inline-flex items-center gap-1 text-xs font-medium text-wine-400 hover:text-wine-300 mt-2.5 cursor-pointer">
+                    <span>Acompanhar evolução</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Últimos Estudos e Análises (4 colunas) -->
+        <div class="lg:col-span-4 rounded-2xl bg-cyber-card border border-cyber-border p-5 md:p-6">
+          <div class="flex items-center gap-2.5 mb-5">
+            <i data-lucide="file-search" class="w-5 h-5 text-wine-400"></i>
+            <h2 class="text-lg font-bold text-white">Últimos Estudos e Análises</h2>
+          </div>
+
+          <div class="space-y-2.5">
+            <button onclick="switchTab('estudos')" class="w-full text-left group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/40 p-3.5 flex items-center justify-between gap-3 transition-all cursor-pointer">
+              <div class="flex items-start gap-3 min-w-0">
+                <i data-lucide="file-text" class="w-4 h-4 text-wine-400 mt-0.5 shrink-0"></i>
+                <div class="truncate">
+                  <h3 class="text-xs sm:text-sm font-semibold text-white group-hover:text-wine-300 transition-colors truncate">
+                    Análise de Logs – Detecção de Força Bruta
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-0.5 truncate">Investigação, regras e resultado</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-wine-400 shrink-0 transition-colors"></i>
+            </button>
+
+            <button onclick="switchTab('estudos')" class="w-full text-left group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/40 p-3.5 flex items-center justify-between gap-3 transition-all cursor-pointer">
+              <div class="flex items-start gap-3 min-w-0">
+                <i data-lucide="file-text" class="w-4 h-4 text-wine-400 mt-0.5 shrink-0"></i>
+                <div class="truncate">
+                  <h3 class="text-xs sm:text-sm font-semibold text-white group-hover:text-wine-300 transition-colors truncate">
+                    Password Spraying – Estudo e Detecção
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-0.5 truncate">Cenário, lógica de identificação e testes</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-wine-400 shrink-0 transition-colors"></i>
+            </button>
+
+            <button onclick="switchTab('estudos')" class="w-full text-left group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/40 p-3.5 flex items-center justify-between gap-3 transition-all cursor-pointer">
+              <div class="flex items-start gap-3 min-w-0">
+                <i data-lucide="file-text" class="w-4 h-4 text-wine-400 mt-0.5 shrink-0"></i>
+                <div class="truncate">
+                  <h3 class="text-xs sm:text-sm font-semibold text-white group-hover:text-wine-300 transition-colors truncate">
+                    Correlação de Eventos
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-0.5 truncate">Como relacionar eventos para identificar padrão</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-wine-400 shrink-0 transition-colors"></i>
+            </button>
+
+            <button onclick="switchTab('estudos')" class="w-full text-left group rounded-xl bg-[#000000] hover:bg-cyber-cardHover border border-cyber-border hover:border-wine-500/40 p-3.5 flex items-center justify-between gap-3 transition-all cursor-pointer">
+              <div class="flex items-start gap-3 min-w-0">
+                <i data-lucide="file-text" class="w-4 h-4 text-wine-400 mt-0.5 shrink-0"></i>
+                <div class="truncate">
+                  <h3 class="text-xs sm:text-sm font-semibold text-white group-hover:text-wine-300 transition-colors truncate">
+                    Mitigação de Vulnerabilidades
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-0.5 truncate">Estratégias e boas práticas aplicadas</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-wine-400 shrink-0 transition-colors"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Coluna 3: Roadmap de Evolução (3 colunas) -->
+        <div class="lg:col-span-3 rounded-2xl bg-cyber-card border border-cyber-border p-5 md:p-6">
+          <div class="flex items-center gap-2.5 mb-5">
+            <i data-lucide="target" class="w-5 h-5 text-wine-400"></i>
+            <h2 class="text-lg font-bold text-white">Roadmap de Evolução</h2>
+          </div>
+
+          <div class="relative pl-6 space-y-5 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-emerald-500 before:via-wine-500 before:to-zinc-800">
+            
+            <!-- Etapa 1: Concluído -->
+            <div class="relative">
+              <span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500 flex items-center justify-center">
+                <i data-lucide="check" class="w-3 h-3 text-emerald-400"></i>
+              </span>
+              <h3 class="text-xs sm:text-sm font-semibold text-white">A0Z Security Lab (v1)</h3>
+              <p class="text-xs text-emerald-400 mt-0.5">Concluído</p>
+            </div>
+
+            <!-- Etapa 2: Em desenvolvimento -->
+            <div class="relative">
+              <span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-wine-500/30 border-2 border-wine-400 flex items-center justify-center shadow-[0_0_12px_rgba(132,57,70,0.8)]">
+                <span class="w-2 h-2 rounded-full bg-wine-300"></span>
+              </span>
+              <h3 class="text-xs sm:text-sm font-semibold text-white">Fundamentos de SIEM</h3>
+              <p class="text-xs text-wine-400 mt-0.5">Em desenvolvimento</p>
+            </div>
+
+            <!-- Etapa 3: Planejado -->
+            <div class="relative">
+              <span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#000000] border border-zinc-600"></span>
+              <h3 class="text-xs sm:text-sm font-medium text-zinc-200">Prática com ferramentas SIEM (Wazuh)</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Etapa futura de aprendizagem</p>
+            </div>
+
+            <!-- Etapa 4: Planejado -->
+            <div class="relative">
+              <span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#000000] border border-zinc-600"></span>
+              <h3 class="text-xs sm:text-sm font-medium text-zinc-200">Fundamentos de EDR e XDR</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Planejado</p>
+            </div>
+
+            <!-- Etapa 5: Planejado -->
+            <div class="relative">
+              <span class="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#000000] border border-zinc-600"></span>
+              <h3 class="text-xs sm:text-sm font-medium text-zinc-200">Aprofundamento prático em SOC</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Planejado</p>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- BANNER INFERIOR: PARA RECRUTADORES -->
+      <section class="rounded-2xl bg-cyber-card border border-cyber-border p-5 md:px-7 md:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <i data-lucide="briefcase" class="w-5 h-5 text-wine-400"></i>
+            <h2 class="text-base font-bold text-white">Para Recrutadores</h2>
+          </div>
+          <span class="hidden sm:block w-[1px] h-5 bg-cyber-border"></span>
+          <p class="text-xs sm:text-sm text-zinc-300">
+            Acesse um resumo da minha trajetória, competências, projetos e próximos passos.
+          </p>
+        </div>
+
+        <button onclick="switchTab('recrutadores')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-wine-950/40 hover:bg-wine-600/30 text-wine-300 hover:text-white border border-wine-500/40 text-xs sm:text-sm font-medium transition-all shrink-0 cursor-pointer">
+          <span>Ver Material Completo</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </section>
+
+    </div>
+
+    <!-- ==================== OUTRAS ABAS (CONTEÚDO EXPANDIDO) ==================== -->
+    
+    <!-- ABA: COMPETÊNCIAS -->
+    <div id="tab-competencias" class="tab-content hidden space-y-6">
+      <div class="rounded-2xl bg-cyber-card border border-cyber-border p-6 md:p-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-wine-400">Stack & Habilidades Técnicas</span>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mt-1">Competências em Segurança da Informação</h1>
+        <p class="text-sm text-zinc-400 mt-2 max-w-2xl">Conteúdos estudados e práticas efetivamente documentadas nos projetos e laboratórios.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="monitor" class="w-4 h-4 text-wine-400"></i> Blue Team & Operações SOC</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Foco de aprendizagem em operações SOC, incluindo fundamentos de monitoramento, triagem e investigação de eventos. Prática documentada de análise de logs e identificação de comportamentos suspeitos no A0Z Security Lab.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="bar-chart-2" class="w-4 h-4 text-wine-400"></i> Fundamentos de SIEM</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Em aprendizagem: conceitos de SIEM, normalização e correlação de eventos, regras de detecção e ferramentas como Wazuh. As práticas já realizadas com logs e regras estão descritas nos projetos e estudos.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-wine-400"></i> Segurança de Aplicações Web</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Estudo prático de autenticação em aplicação local, validação de credenciais no servidor, gerenciamento de sessão e registro de eventos. A vulnerabilidade de autenticação client-side foi documentada no laboratório.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="code" class="w-4 h-4 text-wine-400"></i> Automação & Sistemas</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Python para leitura e análise de logs e implementação de regras de detecção; Flask para a aplicação web local; HTML, CSS e JavaScript na interface; Git e GitHub para versionamento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA: LABORATÓRIOS -->
+    <div id="tab-laboratorios" class="tab-content hidden space-y-6">
+      <div class="rounded-2xl bg-cyber-card border border-cyber-border p-6 md:p-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-wine-400">Ambiente Prático</span>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mt-1">A0Z Security Lab</h1>
+        <p class="text-sm text-zinc-400 mt-2 max-w-3xl">Laboratório local e educacional desenvolvido em Python e Flask para estudar autenticação, registro de eventos, análise de logs e identificação de padrões suspeitos em falhas de login.</p>
+        <div class="mt-6 p-5 rounded-xl bg-[#000000] border border-cyber-border space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-white">Arquitetura do Laboratório</span>
+            <span class="px-2.5 py-0.5 text-xs rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Ativo (v1)</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">Aplicação web em Python/Flask que valida credenciais no servidor, gerencia sessões e registra eventos de login bem-sucedido, falhas de autenticação e logout. Os registros são armazenados em <code>logs/eventos.log</code> para análise local.</p>
+          <a href="https://github.com/francesca-sec/a0z-security-lab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-wine-950/40 hover:bg-wine-600/30 text-wine-300 hover:text-white border border-wine-500/40 text-xs font-semibold transition-all">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>Acessar repositório do A0Z Security Lab</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA: PROJETOS -->
+    <div id="tab-projetos" class="tab-content hidden space-y-6">
+      <div class="rounded-2xl bg-cyber-card border border-cyber-border p-6 md:p-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-wine-400">Desenvolvimento & Defesa</span>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mt-1">Projetos Técnicos</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Implementado</span>
+            <h3 class="text-base font-bold text-white mt-3">A0Z Security Lab</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Laboratório local em Python/Flask para autenticação no servidor, gerenciamento de sessão, registro de eventos e análise de falhas de login. Inclui ferramentas Python para aplicar regras de detecção e correlacionar eventos.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-wine-500/20 text-wine-300 border border-wine-500/40">Em aprendizagem</span>
+            <h3 class="text-base font-bold text-white mt-3">Fundamentos de SIEM</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Estudo dos conceitos de coleta, normalização, análise e correlação de eventos de segurança. A aplicação prática com ferramentas SIEM será desenvolvida gradualmente.</p>
+          </div>
+        </div>
+        <div class="mt-5 p-5 rounded-xl bg-[#000000] border border-cyber-border">
+          <h3 class="text-sm font-bold text-white">Analisador de logs e regras de detecção</h3>
+          <ul class="text-xs text-zinc-400 mt-3 space-y-2 list-disc pl-5 leading-relaxed">
+            <li>Força bruta: 10 ou mais falhas do mesmo IP em cinco minutos.</li>
+            <li>Password Spraying simulado: três ou mais contas distintas em cinco minutos, agrupadas por IP e marcador de teste.</li>
+            <li>Horário incomum: falhas antes das 06h ou a partir das 22h.</li>
+            <li>Contas múltiplas: IP associado a falhas contra três ou mais contas no histórico analisado, sem janela temporal.</li>
+            <li>Severidade por usuário: BAIXO para menos de cinco falhas e MÉDIO para cinco ou mais falhas em cinco minutos.</li>
+            <li>Correlação: dez ou mais falhas, três ou mais contas, ao menos uma falha em horário incomum e eventos dentro de cinco minutos, agrupados por IP.</li>
+          </ul>
+          <p class="text-xs text-zinc-500 mt-3">A análise atual considera falhas de login no formato reconhecido pelo analisador. O laboratório é educacional, local e não é um SIEM de produção.</p>
+        </div>
+        <div class="mt-4 p-5 rounded-xl bg-[#000000] border border-cyber-border">
+          <h3 class="text-sm font-bold text-white">Testes automatizados</h3>
+          <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Suíte executada com pytest: 14 testes coletados e aprovados, sem falhas, conforme resultado informado para 12/07/2026. Os testes incluem regras de detecção e cenários de correlação.</p>
+          <code class="inline-block text-xs text-wine-300 mt-2">python -m pytest -v</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA: ESTUDOS E ANÁLISES -->
+    <div id="tab-estudos" class="tab-content hidden space-y-6">
+      <div class="rounded-2xl bg-cyber-card border border-cyber-border p-6 md:p-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-wine-400">Write-ups & Documentação</span>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mt-1">Estudos e Análises Técnicas</h1>
+        <div class="space-y-4 mt-6">
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="text-base font-bold text-white">1. Análise de Logs – Detecção de Força Bruta</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Regra que identifica 10 ou mais falhas de autenticação associadas ao mesmo endereço IP dentro de uma janela de cinco minutos. O analisador processa os registros reconhecidos no formato atual.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="text-base font-bold text-white">2. Password Spraying – Estudo e Detecção</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Regra de simulação que identifica tentativas contra três ou mais contas diferentes em cinco minutos, agrupadas por IP e marcador de teste. O marcador não comprova o uso de uma senha real.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="text-base font-bold text-white">3. Correlação de Eventos</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Correlação de falhas de autenticação por endereço IP, considerando volume de eventos, quantidade de contas distintas, ocorrência em horário incomum e janela de cinco minutos.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="text-base font-bold text-white">4. Mitigação de Vulnerabilidades</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Documentação da vulnerabilidade de autenticação client-side identificada durante o desenvolvimento e evolução para validação de credenciais no servidor Flask, com gerenciamento de sessão.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA: ROADMAP -->
+    <div id="tab-roadmap" class="tab-content hidden space-y-6">
+      <div class="rounded-2xl bg-cyber-card border border-cyber-border p-6 md:p-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-wine-400">Planejamento Técnico</span>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mt-1">Roadmap de Evolução</h1>
+        <p class="text-sm text-zinc-400 mt-2">Trilha contínua de aprendizado prático e construção de ferramentas defensivas.</p>
+        <div class="mt-6 space-y-3">
+          <div class="p-4 rounded-xl bg-[#000000] border border-emerald-500/30 flex items-center justify-between">
+            <span class="text-sm font-semibold text-white">A0Z Security Lab (v1)</span>
+            <span class="text-xs font-semibold text-emerald-400">Concluído</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#000000] border border-wine-500/40 flex items-center justify-between">
+            <span class="text-sm font-semibold text-white">Fundamentos de SIEM</span>
+            <span class="text-xs font-semibold text-wine-400">Em aprendizagem</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#000000] border border-cyber-border flex items-center justify-between">
+            <span class="text-sm font-medium text-zinc-300">Prática com ferramentas SIEM (Wazuh)</span>
+            <span class="text-xs text-zinc-500">Etapa futura de aprendizagem</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#000000] border border-cyber-border flex items-center justify-between">
+            <span class="text-sm font-medium text-zinc-300">Fundamentos de EDR e XDR</span>
+            <span class="text-xs text-zinc-500">Em aprendizagem</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#000000] border border-cyber-border flex items-center justify-between">
+            <span class="text-sm font-medium text-zinc-300">Aprofundamento prático em SOC</span>
+            <span class="text-xs text-zinc-500">Em evolução</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA: PARA RECRUTADORES -->
+    <div id="tab-recrutadores" class="tab-content hidden space-y-6">
+      <div class="rounded-2xl bg-cyber-card border border-cyber-border p-6 md:p-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-wine-400">Resumo Executivo</span>
+        <h1 class="text-2xl md:text-3xl font-bold text-white mt-1">Para Recrutadores</h1>
+        <p class="text-sm text-zinc-300 mt-3 leading-relaxed max-w-3xl">
+          Olá! Sou a <strong>Francesca</strong> e estou construindo minha trajetória em <strong>Segurança da Informação</strong>, com foco de aprendizagem em operações defensivas (SOC / Blue Team). Desenvolvi o A0Z Security Lab, no qual pratiquei autenticação com Flask, registro e análise de logs, regras de detecção e testes automatizados. SIEM, EDR e XDR fazem parte dos meus estudos em andamento, não de projetos concluídos.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+          <div class="p-4 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="text-xs font-bold uppercase text-wine-400">Objetivo</h3>
+            <p class="text-sm text-white font-semibold mt-1">Analista de SOC Jr / Segurança da Informação</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="text-xs font-bold uppercase text-wine-400">Diferencial</h3>
+            <p class="text-sm text-white font-semibold mt-1">Aprendizado guiado por laboratórios próprios e código</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#000000] border border-cyber-border">
+            <h3 class="text-xs font-bold uppercase text-wine-400">Contato Rápido</h3>
+            <div class="mt-2 flex flex-col gap-2 text-sm">
+              <a href="https://www.linkedin.com/in/francesca-d%C3%B6rr-da-motta-717a6142a/" target="_blank" rel="noopener noreferrer" class="text-wine-300 hover:text-white underline">LinkedIn</a>
+              <a href="https://github.com/francesca-sec" target="_blank" rel="noopener noreferrer" class="text-wine-300 hover:text-white underline">GitHub</a>
+              <a href="assets/curriculo-francesca.pdf" target="_blank" rel="noopener noreferrer" class="text-wine-300 hover:text-white underline">Currículo em PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Inicializa os ícones Lucide
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+
+    // Controle do menu mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    function setMobileMenu(open) {
+      if (!sidebar || !mobileMenuBtn) return;
+      sidebar.classList.toggle('is-open', open);
+      if (sidebarBackdrop) sidebarBackdrop.classList.toggle('is-visible', open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      document.body.classList.toggle('menu-open', open);
+    }
+    mobileMenuBtn.addEventListener('click', () => setMobileMenu(!sidebar.classList.contains('is-open')));
+    if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => setMobileMenu(false));
+
+    // Foto da capa editorial: seleção e persistência local.
+    const profilePhotoInput = document.getElementById('profile-photo-input');
+    const profilePhotoImg = document.getElementById('profile-photo-img');
+    const profilePhotoFallback = document.getElementById('profile-photo-fallback');
+    const profilePhotoStorageKey = 'francesca_portfolio_cover_photo';
+
+    if (profilePhotoInput && profilePhotoImg) {
+      try {
+        const savedPhoto = localStorage.getItem(profilePhotoStorageKey);
+        if (savedPhoto) profilePhotoImg.src = savedPhoto;
+      } catch (error) { /* Armazenamento local pode estar indisponível. */ }
+
+      profilePhotoImg.addEventListener('error', () => {
+        profilePhotoImg.classList.add('hidden');
+        if (profilePhotoFallback) {
+          profilePhotoFallback.classList.remove('hidden');
+          profilePhotoFallback.classList.add('flex');
+        }
+      });
+
+      profilePhotoInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result !== 'string') return;
+          profilePhotoImg.src = reader.result;
+          profilePhotoImg.classList.remove('hidden');
+          if (profilePhotoFallback) {
+            profilePhotoFallback.classList.add('hidden');
+            profilePhotoFallback.classList.remove('flex');
+          }
+          try { localStorage.setItem(profilePhotoStorageKey, reader.result); } catch (error) { /* Foto permanece nesta sessão. */ }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Alternância entre abas da sidebar e botões internos
+    function switchTab(tabName) {
+      // Esconde todos os conteúdos
+      document.querySelectorAll('.tab-content').forEach(el => {
+        el.classList.add('hidden');
+      });
+
+      // Mostra a aba selecionada
+      const targetTab = document.getElementById('tab-' + tabName);
+      if (targetTab) {
+        targetTab.classList.remove('hidden');
+      }
+
+      // Atualiza estado visual dos botões da sidebar
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-wine-600/20', 'text-white', 'border-wine-500/30');
+          btn.classList.remove('text-zinc-400', 'border-transparent');
+        } else {
+          btn.classList.remove('bg-wine-600/20', 'text-white', 'border-wine-500/30');
+          btn.classList.add('text-zinc-400', 'border-transparent');
+        }
+      });
+
+      // Fecha sidebar no mobile após clicar
+      if (window.innerWidth < 1024) {
+        setMobileMenu(false);
+      }
+
+      // Rola para o topo
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
+
+
+
