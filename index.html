@@ -1,11 +1,5 @@
 <!DOCTYPE html>
-<!--
-CONFIGURAÇÃO ANTES DE PUBLICAR:
-1) Substitua https://github.com/francesca-sec pelo link do seu perfil GitHub.
-2) Substitua https://www.linkedin.com/in/francesca-d%C3%B6rr-da-motta-717a6142a/ pelo link do seu perfil LinkedIn.
-3) O currículo já está incluído em assets/curriculo-francesca.pdf.
-4) Envie index.html e a pasta assets para a raiz do repositório GitHub. Não há painel de edição para visitantes.
--->
+
 <html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -126,7 +120,7 @@ CONFIGURAÇÃO ANTES DE PUBLICAR:
     .tab-content [class*="hover:border-wine"]:hover { border-color: #73103F !important; }
     .sidebar-backdrop { display: none; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1023px) {
       body { display: block !important; min-height: 100vh; }
       header.lg\:hidden { display: flex !important; position: sticky; top: 0; z-index: 70; min-height: 64px; padding: 12px 16px !important; background: rgba(5,2,4,.96) !important; backdrop-filter: blur(16px); }
       #sidebar { position: fixed !important; inset: 0 auto 0 0 !important; z-index: 90 !important; width: min(84vw, 320px) !important; height: 100dvh !important; max-height: 100dvh; overflow-y: auto !important; transform: translateX(-105%) !important; transition: transform .28s ease !important; box-shadow: 24px 0 70px rgba(0,0,0,.65); }
@@ -154,7 +148,7 @@ CONFIGURAÇÃO ANTES DE PUBLICAR:
       #tab-inicio > section:first-child .flex.flex-wrap { gap: 10px !important; }
       #tab-inicio > section:first-child button { width: 100%; justify-content: center; }
     }
-    @media (min-width: 901px) {
+    @media (min-width: 1024px) {
       #sidebar { position: sticky !important; top: 0; height: 100vh; }
       .magazine-cover { width: 100%; }
     }
@@ -187,8 +181,8 @@ CONFIGURAÇÃO ANTES DE PUBLICAR:
     <!-- Capa editorial de perfil -->
     <div class="p-4">
       <div class="mb-7">
-        <label for="profile-photo-input" class="group relative block w-full aspect-[3/4] min-h-[320px] max-h-[430px] overflow-hidden rounded-2xl border border-wine-600/70 bg-[#16000C] cursor-pointer wine-glow magazine-cover">
-          <img id="profile-photo-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85" alt="Foto de Francesca" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] magazine-photo" />
+        <div class="group relative block w-full aspect-[3/4] min-h-[320px] max-h-[430px] overflow-hidden rounded-2xl border border-wine-600/70 bg-[#16000C] wine-glow magazine-cover">
+          <img id="profile-photo-img" src="./assets/francesca-profile.jpg" alt="Foto de Francesca" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] magazine-photo" onerror="this.onerror=null;this.classList.add('hidden');document.getElementById('profile-photo-fallback')?.classList.remove('hidden');document.getElementById('profile-photo-fallback')?.classList.add('flex');" />
           <span id="profile-photo-fallback" class="hidden absolute inset-0 items-center justify-center text-5xl font-bold text-wine-200">F</span>
           <span class="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent"></span>
           <span class="absolute top-3 left-3 text-[9px] tracking-[0.28em] font-semibold text-white/90 border border-white/40 px-2 py-1 bg-black/35">PORTFÓLIO</span>
@@ -197,12 +191,7 @@ CONFIGURAÇÃO ANTES DE PUBLICAR:
             <span class="block text-3xl font-extrabold tracking-tight text-white mt-1">Francesca</span>
             <span class="block text-[10px] text-zinc-200 mt-1">SOC · Blue Team · Estudos em SIEM</span>
           </span>
-          <span class="absolute bottom-3 right-3 w-8 h-8 rounded-lg bg-black/75 border border-wine-500/70 text-wine-200 flex items-center justify-center opacity-90 group-hover:bg-wine-800">
-            <i data-lucide="camera" class="w-4 h-4"></i>
-          </span>
-        </label>
-        <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
-        <p class="text-[10px] text-zinc-500 text-center mt-2">Toque na capa para trocar a fotografia</p>
+        </div>
       </div>
 
       <!-- Navegação Principal -->
@@ -789,79 +778,50 @@ CONFIGURAÇÃO ANTES DE PUBLICAR:
       mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
       document.body.classList.toggle('menu-open', open);
     }
-    mobileMenuBtn.addEventListener('click', () => setMobileMenu(!sidebar.classList.contains('is-open')));
-    if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => setMobileMenu(false));
-
-    // Foto da capa editorial: seleção e persistência local.
-    const profilePhotoInput = document.getElementById('profile-photo-input');
-    const profilePhotoImg = document.getElementById('profile-photo-img');
-    const profilePhotoFallback = document.getElementById('profile-photo-fallback');
-    const profilePhotoStorageKey = 'francesca_portfolio_cover_photo';
-
-    if (profilePhotoInput && profilePhotoImg) {
-      try {
-        const savedPhoto = localStorage.getItem(profilePhotoStorageKey);
-        if (savedPhoto) profilePhotoImg.src = savedPhoto;
-      } catch (error) { /* Armazenamento local pode estar indisponível. */ }
-
-      profilePhotoImg.addEventListener('error', () => {
-        profilePhotoImg.classList.add('hidden');
-        if (profilePhotoFallback) {
-          profilePhotoFallback.classList.remove('hidden');
-          profilePhotoFallback.classList.add('flex');
-        }
+    if (mobileMenuBtn && sidebar) {
+      mobileMenuBtn.addEventListener('click', () => {
+        setMobileMenu(!sidebar.classList.contains('is-open'));
       });
-
-      profilePhotoInput.addEventListener('change', (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result !== 'string') return;
-          profilePhotoImg.src = reader.result;
-          profilePhotoImg.classList.remove('hidden');
-          if (profilePhotoFallback) {
-            profilePhotoFallback.classList.add('hidden');
-            profilePhotoFallback.classList.remove('flex');
-          }
-          try { localStorage.setItem(profilePhotoStorageKey, reader.result); } catch (error) { /* Foto permanece nesta sessão. */ }
-        };
-        reader.readAsDataURL(file);
-      });
+    }
+    if (sidebarBackdrop) {
+      sidebarBackdrop.addEventListener('click', () => setMobileMenu(false));
     }
 
     // Alternância entre abas da sidebar e botões internos
-    function switchTab(tabName) {
-      // Esconde todos os conteúdos
-      document.querySelectorAll('.tab-content').forEach(el => {
-        el.classList.add('hidden');
-      });
+    function switchTab(tabName, updateHistory = true) {
+      const validTabs = ['inicio', 'competencias', 'laboratorios', 'projetos', 'estudos', 'roadmap', 'recrutadores'];
+      if (!validTabs.includes(tabName)) tabName = 'inicio';
 
-      // Mostra a aba selecionada
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       const targetTab = document.getElementById('tab-' + tabName);
-      if (targetTab) {
-        targetTab.classList.remove('hidden');
-      }
+      if (targetTab) targetTab.classList.remove('hidden');
 
-      // Atualiza estado visual dos botões da sidebar
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.classList.add('bg-wine-600/20', 'text-white', 'border-wine-500/30');
-          btn.classList.remove('text-zinc-400', 'border-transparent');
-        } else {
-          btn.classList.remove('bg-wine-600/20', 'text-white', 'border-wine-500/30');
-          btn.classList.add('text-zinc-400', 'border-transparent');
-        }
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-wine-600/20', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-wine-500/30', active);
+        btn.classList.toggle('text-zinc-400', !active);
+        btn.classList.toggle('border-transparent', !active);
       });
 
-      // Fecha sidebar no mobile após clicar
-      if (window.innerWidth < 1024) {
-        setMobileMenu(false);
+      if (updateHistory && window.location.hash !== '#' + tabName) {
+        history.pushState({ tab: tabName }, '', '#' + tabName);
       }
 
-      // Rola para o topo
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.innerWidth < 1024) setMobileMenu(false);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
+
+    // Back/Forward do navegador acompanham a aba selecionada.
+    function restoreTabFromAddress() {
+      switchTab(window.location.hash.slice(1) || 'inicio', false);
+    }
+    window.addEventListener('popstate', restoreTabFromAddress);
+    window.addEventListener('hashchange', restoreTabFromAddress);
+
+    // Abre diretamente a aba indicada no endereço, se houver.
+    switchTab(window.location.hash.slice(1) || 'inicio', false);
   </script>
 </body>
 </html>
