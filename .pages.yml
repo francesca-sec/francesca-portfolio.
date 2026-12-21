@@ -1,0 +1,69 @@
+
+content:
+  - name: portfolio
+    label: Meu Portfólio
+    type: file
+    path: data/portfolio.json
+    fields:
+      - name: apresentacao
+        label: Apresentação
+        type: object
+        fields:
+          - name: nome
+            label: Nome
+            type: string
+          - name: area
+            label: Área
+            type: string
+          - name: foco
+            label: Foco profissional
+            type: string
+          - name: descricao
+            label: Descrição
+            type: text
+
+      - name: competencias
+        label: Competências
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Competência
+            type: string
+          - name: status
+            label: Status
+            type: string
+          - name: descricao
+            label: Descrição
+            type: text
+
+      - name: projetos
+        label: Projetos
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Nome do projeto
+            type: string
+          - name: status
+            label: Status
+            type: string
+          - name: descricao
+            label: Descrição
+            type: text
+
+      - name: roadmap
+        label: Roadmap
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Etapa
+            type: string
+          - name: status
+            label: Status
+            type: string
+
+settings:
+  content:
+    merge: true
