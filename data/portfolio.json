@@ -1,0 +1,55 @@
+
+{
+  "apresentacao": {
+    "nome": "Francesca",
+    "area": "Segurança da Informação",
+    "foco": "SOC e Blue Team",
+    "descricao": "Estudos, laboratórios, análises e projetos em Segurança da Informação."
+  },
+  "competencias": [
+    {
+      "nome": "SOC",
+      "status": "Em aprendizagem",
+      "descricao": "Fundamentos de monitoramento, triagem e investigação de eventos."
+    },
+    {
+      "nome": "SIEM",
+      "status": "Em aprendizagem",
+      "descricao": "Fundamentos de coleta, análise e correlação de eventos."
+    },
+    {
+      "nome": "Segurança de Aplicações Web",
+      "status": "Prática em laboratório",
+      "descricao": "Autenticação no servidor, gerenciamento de sessões e análise de logs."
+    }
+  ],
+  "projetos": [
+    {
+      "nome": "A0Z Security Lab",
+      "status": "Concluído",
+      "descricao": "Laboratório educacional em Python e Flask para autenticação, registro e análise de eventos."
+    }
+  ],
+  "roadmap": [
+    {
+      "nome": "A0Z Security Lab",
+      "status": "Concluído"
+    },
+    {
+      "nome": "Fundamentos de SIEM",
+      "status": "Em aprendizagem"
+    },
+    {
+      "nome": "Prática com Wazuh",
+      "status": "Etapa futura"
+    },
+    {
+      "nome": "Fundamentos de EDR e XDR",
+      "status": "Planejado"
+    },
+    {
+      "nome": "Aprofundamento prático em SOC",
+      "status": "Em evolução"
+    }
+  ]
+}
