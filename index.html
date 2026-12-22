@@ -123,6 +123,49 @@
     #tab-inicio .lg\:col-span-4, #tab-inicio .lg\:col-span-3 { min-width: 0; }
     #tab-roadmap .mt-6.space-y-3 > div > span { max-width: 100%; overflow-wrap: anywhere; }
 
+
+    /* Correção definitiva do Roadmap da página inicial:
+       cada etapa ocupa a largura disponível e o texto permanece no fluxo normal. */
+    #tab-inicio .relative.pl-6.space-y-5 {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      gap: 20px !important;
+    }
+    #tab-inicio .relative.pl-6.space-y-5 > div {
+      display: block !important;
+      position: relative !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      padding-left: 0 !important;
+      overflow: visible !important;
+    }
+    #tab-inicio .relative.pl-6.space-y-5 > div > h3,
+    #tab-inicio .relative.pl-6.space-y-5 > div > p {
+      position: static !important;
+      display: block !important;
+      width: auto !important;
+      max-width: 100% !important;
+      white-space: normal !important;
+      overflow-wrap: break-word !important;
+      word-break: normal !important;
+    }
+    #tab-inicio .relative.pl-6.space-y-5 > div > span {
+      position: absolute !important;
+      left: -24px !important;
+      top: 2px !important;
+    }
+    #tab-inicio .relative.pl-6.space-y-5 > div > h3 {
+      margin: 0 !important;
+      line-height: 1.4 !important;
+    }
+    #tab-inicio .relative.pl-6.space-y-5 > div > p {
+      margin-top: 3px !important;
+      line-height: 1.4 !important;
+    }
+
     @media (max-width: 1023px) {
       body { display: block !important; min-height: 100vh; }
       header.lg\:hidden { display: flex !important; position: sticky; top: 0; z-index: 70; min-height: 64px; padding: 12px 16px !important; background: rgba(5,2,4,.96) !important; backdrop-filter: blur(16px); }
