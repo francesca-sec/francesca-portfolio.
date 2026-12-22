@@ -3,7 +3,7 @@
     "nome": "Francesca",
     "area": "Segurança da Informação",
     "foco": "SOC e Blue Team",
-    "descricao": "Estudos, laboratórios, análises e projetos em Segurança da Informação."
+    "descricao": "{\n  \"profile\": {\n    \"name\": \"Francesca\",\n    \"subtitle\": \"Security Portfolio\",\n    \"area\": \"SEGURANÇA DA INFORMAÇÃO\",\n    \"headline\": \"SOC • Blue Team • Análise de Logs\",\n    \"description\": \"Portfólio técnico com projetos práticos, laboratórios e estudos voltados à Segurança da Informação, com foco em monitoramento de eventos, análise de logs, identificação de atividades suspeitas e fundamentos de operações de segurança.\"\n  },\n  \"hero\": {\n    \"eyebrow\": \"PORTFÓLIO TÉCNICO\",\n    \"title\": \"Segurança da Informação\",\n    \"subtitle\": \"SOC • Blue Team • SIEM • Segurança de Aplicações\",\n    \"description\": \"Projetos independentes, laboratórios práticos e análises técnicas que demonstram minha aplicação de conhecimentos em monitoramento, investigação de eventos e segurança de sistemas.\",\n    \"primaryButton\": \"Explorar Projetos\",\n    \"secondaryButton\": \"Ver Competências\"\n  }\n}"
   },
   "competencias": [
     {
